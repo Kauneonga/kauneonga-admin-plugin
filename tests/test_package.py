@@ -68,6 +68,8 @@ def check_manifests():
     pmcp = read_json("mcp.json")
 
     assert claude["name"] == portable["name"] == EXPECTED_NAME
+    assert claude["icon"] == "./assets/logo.png"
+    check_logo(ROOT / claude["icon"])
     assert claude["version"] == portable["version"]
     listed = marketplace["plugins"]
     assert [p["name"] for p in listed] == [EXPECTED_NAME], listed
