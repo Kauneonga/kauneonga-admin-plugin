@@ -40,6 +40,12 @@ the caller asked for while waiting, a To Do, or a follow-up on a message.
 - **"Email authentication is not configured" on an account that has it:** the sender was
   given without its domain (`dispatch` instead of `dispatch@theirdomain.com`). Use the
   full address.
+- **An AI call To Do that talked to voicemail, or hung up without leaving a message:**
+  check its machine detection in `list_to_dos`. With detection off (the default, and how
+  it runs on an account without the AMD feature) the assistant starts as soon as the call
+  connects, even when voicemail answers. With `hang_up` it ends the call when a machine
+  answers, so no message is left; `leave_message` waits for the greeting to end. Only
+  AMD Premium gets past iPhone call screening.
 
 ## Report
 
@@ -66,6 +72,25 @@ what the records show apart from what's likely.
 - **Check the first send:** the reply's `schedule.next_occurrence` (UTC) is the first
   send. Convert it to the line's time zone and check it matches what was asked before
   calling it done.
+- **AI call To Dos (`delivery_type: ai_outbound_call`):** the account needs the AI
+  Assistant feature, and the To Do, line or account needs an assistant (`ai_assistant_id`
+  from `list_ai_assistants`, or the line's own). They take no `instructions`: the
+  assistant follows its own prompt, and this call's details go in `variables`, such as
+  `{ "reason": "..." }`, which the prompt reads as `{{reason}}`.
+- **Answering machine detection (AI calls only):** `amd_detection` is `off` (the
+  default), `standard` (AMD) or `premium` (AMD Premium, which also gets past iPhone call
+  screening). `amd_machine_action` is `hang_up` (the default) or `leave_message`, where the
+  assistant speaks once the greeting ends. Each needs its feature on the account; if the
+  save is refused because detection isn't enabled, the feature is off. Turning on AI
+  Assistant, AMD or AMD Premium is a paid change of its own: name the feature, say it
+  adds a charge, and get a yes before `update_account_features`. Never turn one on as a
+  side step of setting up a To Do.
+- **Cost (say it before saving an AI call To Do):** each AI call uses AI minutes, and
+  AMD and AMD Premium are charged per call, Premium more than AMD. Leaving a message keeps
+  the call and the assistant on through the greeting, so it uses more minutes than
+  hanging up. Charges go to the answering service's account, and whether the client is
+  billed for them is the answering service's decision. Don't quote amounts; they depend
+  on the plan. Never say a To Do has no cost.
 
 ## Fix
 
