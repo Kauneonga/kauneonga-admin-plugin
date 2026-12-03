@@ -1,7 +1,9 @@
 {
   "name": "kauneonga-admin",
-  "version": "1.2.2",
+  "displayName": "Kauneonga Admin",
+  "version": "1.2.4",
   "description": "Run your answering service from Claude with your own Admin Portal login: set up clients, phone lines and numbers, port numbers in, build call scripts, on-call calendars and AI receptionists, and review messages and reports.",
+  "icon": "./assets/logo.png",
   "author": {
     "name": "Kauneonga LLC",
     "url": "https://www.kauneonga.com"
