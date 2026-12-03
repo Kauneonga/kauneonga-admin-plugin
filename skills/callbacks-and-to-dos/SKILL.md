@@ -1,6 +1,6 @@
 ---
 name: callbacks-and-to-dos
-description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came.
+description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came, or to set up To Dos, one or many from a spreadsheet.
 ---
 
 # A callback or follow-up that didn't happen
@@ -34,11 +34,38 @@ the caller asked for while waiting, a To Do, or a follow-up on a message.
   from, only they can lift it, by texting START to that number.
 - **Nobody was asked to follow up:** the message was delivered and acknowledged, but no
   note or To Do records a follow-up. That's a process gap, not a fault.
+- **A To Do on the wrong day:** a monthly To Do the AI made before it understood "second
+  Tuesday" can run every Sunday of that month. In `list_to_dos` its schedule has a
+  weekday list of null or 0 and no week of the month. Delete it and set it up again.
+- **"Email authentication is not configured" on an account that has it:** the sender was
+  given without its domain (`dispatch` instead of `dispatch@theirdomain.com`). Use the
+  full address.
 
 ## Report
 
 What was promised, what the records show happened, and when, in the line's time zone. Keep
 what the records show apart from what's likely.
+
+## Setting up To Dos (one or many)
+
+- **Email To Dos:** `from_email` is the full sender address, like
+  `dispatch@theirdomain.com`, on one of the account's authenticated sending domains; if
+  it's refused, the error lists the domains it can use. Always set a `subject` (without
+  one the email says "Scheduled To Do from <number>") and a `sender_name`. The body
+  (`message_text`) is HTML: write a link as `<a href="https://...">click here</a>` and
+  keep the client's wording.
+- **Schedules:** weekly takes weekday names. Monthly takes a weekday with its place in
+  the month (`"second Tuesday"`, `"last Friday"`) or `day_of_month` (`[1]`, or `[-1]`
+  for the last day); a bare weekday on monthly means every such weekday that month, so
+  always name the week. `interval` 6 with monthly is every 6 months. If the tool doesn't
+  list `day_of_month` or refuses a day like "second Tuesday", the connector hasn't been
+  updated yet: say so and set the schedule in the portal instead of guessing.
+- **Many at once (a spreadsheet, one per row):** read every row, then show the whole list
+  once (name, recipient, sender, subject, schedule, first send) and get one yes. Create
+  them one row at a time, then say which rows were created and which failed, and why.
+- **Check the first send:** the reply's `schedule.next_occurrence` (UTC) is the first
+  send. Convert it to the line's time zone and check it matches what was asked before
+  calling it done.
 
 ## Fix
 
