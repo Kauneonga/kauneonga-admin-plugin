@@ -1,6 +1,6 @@
 ---
 name: callbacks-and-to-dos
-description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came.
+description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came, or to set up To Dos, one or many from a spreadsheet.
 ---
 
 # A callback or follow-up that didn't happen
@@ -34,11 +34,63 @@ the caller asked for while waiting, a To Do, or a follow-up on a message.
   from, only they can lift it, by texting START to that number.
 - **Nobody was asked to follow up:** the message was delivered and acknowledged, but no
   note or To Do records a follow-up. That's a process gap, not a fault.
+- **A To Do on the wrong day:** a monthly To Do the AI made before it understood "second
+  Tuesday" can run every Sunday of that month. In `list_to_dos` its schedule has a
+  weekday list of null or 0 and no week of the month. Delete it and set it up again.
+- **"Email authentication is not configured" on an account that has it:** the sender was
+  given without its domain (`dispatch` instead of `dispatch@theirdomain.com`). Use the
+  full address.
+- **An AI call To Do that talked to voicemail, or hung up without leaving a message:**
+  check its machine detection in `list_to_dos`. With detection off (the default, and how
+  it runs on an account without the AMD feature) the assistant starts as soon as the call
+  connects, even when voicemail answers. With `hang_up` it ends the call when a machine
+  answers, so no message is left; `leave_message` waits for the greeting to end. Only
+  AMD Premium gets past iPhone call screening.
 
 ## Report
 
 What was promised, what the records show happened, and when, in the line's time zone. Keep
 what the records show apart from what's likely.
+
+## Setting up To Dos (one or many)
+
+- **Email To Dos:** `from_email` is the full sender address, like
+  `dispatch@theirdomain.com`, on one of the account's authenticated sending domains; if
+  it's refused, the error lists the domains it can use. Always set a `subject` (without
+  one the email says "Scheduled To Do from <number>") and a `sender_name`. The body
+  (`message_text`) is HTML: write a link as `<a href="https://...">click here</a>` and
+  keep the client's wording.
+- **Schedules:** weekly takes weekday names. Monthly takes a weekday with its place in
+  the month (`"second Tuesday"`, `"last Friday"`) or `day_of_month` (`[1]`, or `[-1]`
+  for the last day); a bare weekday on monthly means every such weekday that month, so
+  always name the week. `interval` 6 with monthly is every 6 months. If the tool doesn't
+  list `day_of_month` or refuses a day like "second Tuesday", the connector hasn't been
+  updated yet: say so and set the schedule in the portal instead of guessing.
+- **Many at once (a spreadsheet, one per row):** read every row, then show the whole list
+  once (name, recipient, sender, subject, schedule, first send) and get one yes. Create
+  them one row at a time, then say which rows were created and which failed, and why.
+- **Check the first send:** the reply's `schedule.next_occurrence` (UTC) is the first
+  send. Convert it to the line's time zone and check it matches what was asked before
+  calling it done.
+- **AI call To Dos (`delivery_type: ai_outbound_call`):** the account needs the AI
+  Assistant feature, and the To Do, line or account needs an assistant (`ai_assistant_id`
+  from `list_ai_assistants`, or the line's own). They take no `instructions`: the
+  assistant follows its own prompt, and this call's details go in `variables`, such as
+  `{ "reason": "..." }`, which the prompt reads as `{{reason}}`.
+- **Answering machine detection (AI calls only):** `amd_detection` is `off` (the
+  default), `standard` (AMD) or `premium` (AMD Premium, which also gets past iPhone call
+  screening). `amd_machine_action` is `hang_up` (the default) or `leave_message`, where the
+  assistant speaks once the greeting ends. Each needs its feature on the account; if the
+  save is refused because detection isn't enabled, the feature is off. Turning on AI
+  Assistant, AMD or AMD Premium is a paid change of its own: name the feature, say it
+  adds a charge, and get a yes before `update_account_features`. Never turn one on as a
+  side step of setting up a To Do.
+- **Cost (say it before saving an AI call To Do):** each AI call uses AI minutes, and
+  AMD and AMD Premium are charged per call, Premium more than AMD. Leaving a message keeps
+  the call and the assistant on through the greeting, so it uses more minutes than
+  hanging up. Charges go to the answering service's account, and whether the client is
+  billed for them is the answering service's decision. Don't quote amounts; they depend
+  on the plan. Never say a To Do has no cost.
 
 ## Fix
 
