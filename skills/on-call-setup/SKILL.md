@@ -12,8 +12,11 @@ Changes here decide who gets paged on real calls.
 ## Who's on call
 
 `list_phone_events_on_call` for the line, or `list_escalation_levels` and then
-`list_calendar_events` for each level in turn, so backup levels aren't missed. Answer with
-names, levels and times in the line's time zone.
+`list_calendar_events` for each level in turn, so backup levels aren't missed. Give
+`list_calendar_events` its start and end in the line's local time with `use_phone_timezone`
+set to true. Answer with names, levels and times, and name the time zone: the reply's
+`meta.time_zone`, or "the line's local time" when the reply doesn't name one. A shift with
+no `delivery_method_instructions` reaches no one: call it out.
 
 **Who gets the line's messages right now:** `get_phone`'s `message_recipients`. That is
 what delivery uses: the default level's current shifts and how each person is reached.
@@ -102,6 +105,9 @@ with `stop_repeating` set to true.
   `create_delivery_method`, `update_delivery_method` or `delete_delivery_method`. A
   delivery method belongs to the person, so a change applies on every shift they have.
   Make sure they keep at least one.
+- Before `update_delivery_method` or `delete_delivery_method`, say in the chat the person,
+  the method, and the old and new value. If more than one person or method could match,
+  list them and ask which. The app's approval prompt may show only the tool's name.
 - `merge_phone_calendar_contacts` for a person listed twice. It can't be undone here.
 - `delete_calendar_contact` removes every shift that person has. Prefer ending their
   shifts unless the admin is sure.
