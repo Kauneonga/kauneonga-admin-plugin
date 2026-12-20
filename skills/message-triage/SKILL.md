@@ -34,6 +34,8 @@ have paged someone but didn't.
   and `create_message` for a new one.
 - Follow-ups: `list_to_dos` first so you don't duplicate one, then `create_to_do` or
   `delete_to_do`. A To Do can place real calls or send texts and emails, so say who it
-  reaches and when, and get a yes.
+  reaches and when, and get a yes. An AI call is one call to one number, now or once later
+  today, approved by itself, and opens by saying an AI is calling for the client; see
+  `callbacks-and-to-dos`.
 
 Confirm each change, then read the result back. Never report a change that didn't succeed.

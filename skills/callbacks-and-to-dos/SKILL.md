@@ -1,6 +1,6 @@
 ---
 name: callbacks-and-to-dos
-description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came, or to set up To Dos, one or many from a spreadsheet.
+description: Work out why a callback or follow-up didn't happen - a caller who asked to be called back while waiting, a To Do that didn't call, text or email, or a follow-up on a message that nobody did - from the call, the To Dos and their records, and the message's history - then propose the fix. Use when a client says someone was promised a call back or a follow-up that never came, or to set up To Dos: texts, emails and human callbacks one or many from a spreadsheet, and AI calls one approved call at a time.
 ---
 
 # A callback or follow-up that didn't happen
@@ -65,8 +65,10 @@ what the records show apart from what's likely.
   for the last day); a bare weekday on monthly means every such weekday that month, so
   always name the week. `interval` 6 with monthly is every 6 months. If the tool doesn't
   list `day_of_month` or refuses a day like "second Tuesday", the connector hasn't been
-  updated yet: say so and set the schedule in the portal instead of guessing.
-- **Many at once (a spreadsheet, one per row):** read every row, then show the whole list
+  updated yet: say so and set the schedule in the portal instead of guessing. An AI call
+  takes no schedule: only now or one set time later today.
+- **Many at once (a spreadsheet, one per row):** texts, emails and human callbacks only,
+  never AI calls (see below). Read every row, then show the whole list
   once (name, recipient, sender, subject, schedule, first send) and get one yes. Create
   them one row at a time, then say which rows were created and which failed, and why.
 - **Check the first send:** the reply's `schedule.next_occurrence` (UTC) is the first
@@ -77,6 +79,18 @@ what the records show apart from what's likely.
   from `list_ai_assistants`, or the line's own). They take no `instructions`: the
   assistant follows its own prompt, and this call's details go in `variables`, such as
   `{ "reason": "..." }`, which the prompt reads as `{{reason}}`.
+- **One AI call at a time:** through this plugin, an AI call is one call to one number,
+  placed now or once at a set time later today, and the person you're helping approves
+  that call by itself. Never give an AI call a repeating schedule, and never add AI calls
+  from a list, spreadsheet or campaign, not even one row at a time. If asked for any of
+  those, say that through this plugin AI calls are placed one at a time, each with its own
+  approval, and offer a human callback or a text instead. Describe this as how the plugin
+  works, not as something the platform can't do.
+- **Every AI call says it's an AI:** each AI call begins by saying an AI is calling on the
+  client's behalf. Before saving one, read the assistant's greeting with
+  `get_ai_assistant`. If it doesn't say so, don't place the call: offer a human callback,
+  or offer to update the greeting first (`ai-receptionists`). In the read-back before the
+  yes, say that the call opens by saying an AI is calling for the client.
 - **Answering machine detection (AI calls only):** `amd_detection` is `off` (the
   default), `standard` (AMD) or `premium` (AMD Premium, which also gets past iPhone call
   screening). `amd_machine_action` is `hang_up` (the default) or `leave_message`, where the
@@ -95,7 +109,7 @@ what the records show apart from what's likely.
 ## Fix
 
 - **A follow-up that's still owed:** `list_to_dos` first so you don't duplicate one, then
-  offer `create_to_do`. Say who it reaches, how (call, text or email), what it says and
+  offer `create_to_do`. For an AI call, follow the one-call rules above. Say who it reaches, how (call, text or email), what it says and
   when, and get a yes. It places real calls or sends real texts and emails from the
   client's own number, so never use one to test alerts; to test delivery, use
   `message-delivery`.

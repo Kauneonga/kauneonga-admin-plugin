@@ -150,9 +150,27 @@ def check_license():
     assert "MIT License" in text and "Kauneonga LLC" in text
 
 
+def check_ai_call_policy():
+    # AI calls through this plugin are single, approved by themselves and announced.
+    todo = (ROOT / "skills/callbacks-and-to-dos/SKILL.md").read_text(encoding="utf-8")
+    assert "an AI call is one call to one number" in todo
+    assert "Never give an AI call a repeating schedule" in todo
+    assert "never add AI calls\n  from a list, spreadsheet or campaign" in todo
+    assert "never AI calls" in todo
+    assert "begins by saying an AI is calling on the\n  client's behalf" in todo
+    assert "offer a human callback or a text instead" in todo
+    triage = (ROOT / "skills/message-triage/SKILL.md").read_text(encoding="utf-8")
+    assert "An AI call is one call to one number" in triage
+    manifest = read_json(".claude-plugin/plugin.json")
+    assert "every AI call begins by saying an AI is calling on the client's behalf" in manifest["description"]
+    for word in ("campaign", "bulk calling", "call list"):
+        assert word not in manifest["description"].lower(), word
+
+
 if __name__ == "__main__":
     check_manifests()
     check_skills()
+    check_ai_call_policy()
     check_public_text()
     check_chatgpt_package()
     check_license()

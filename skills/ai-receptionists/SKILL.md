@@ -59,6 +59,9 @@ them is replaced whole: send only what changes, and when you edit a list, send a
 Callers hear every word, and can't skim.
 
 - The greeting is one or two sentences, with no lists.
+- An assistant that places AI calls (To Dos with `ai_outbound_call`) opens by saying an AI
+  is calling on the client's behalf, such as "Hi, this is an AI assistant calling on
+  behalf of [business name]." Through this plugin, AI calls go only through such an assistant.
 - The instructions say to keep answers to a sentence or two and to ask one question at a
   time.
 - Never read a list aloud. When a caller asks what's available (menu, products, services,
