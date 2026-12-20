@@ -87,10 +87,13 @@ what the records show apart from what's likely.
   approval, and offer a human callback or a text instead. Describe this as how the plugin
   works, not as something the platform can't do.
 - **Every AI call says it's an AI:** each AI call begins by saying an AI is calling on the
-  client's behalf. Before saving one, read the assistant's greeting with
-  `get_ai_assistant`. If it doesn't say so, don't place the call: offer a human callback,
-  or offer to update the greeting first (`ai-receptionists`). In the read-back before the
-  yes, say that the call opens by saying an AI is calling for the client.
+  client's behalf. Before saving one, check with `get_ai_assistant` that the assistant is
+  published and that its published greeting says so: callers hear a greeting change only
+  after the next publish, so a draft greeting doesn't count. If the disclosure is missing,
+  or is only in the draft, don't place the call. Offer a human callback, or offer to
+  update and publish the greeting first (`ai-receptionists`); never publish without the
+  person's yes to that publish in the conversation. In the read-back before the yes, say
+  that the call opens by saying an AI is calling for the client.
 - **Answering machine detection (AI calls only):** `amd_detection` is `off` (the
   default), `standard` (AMD) or `premium` (AMD Premium, which also gets past iPhone call
   screening). `amd_machine_action` is `hang_up` (the default) or `leave_message`, where the

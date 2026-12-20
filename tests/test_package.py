@@ -159,6 +159,8 @@ def check_ai_call_policy():
     assert "never AI calls" in todo
     assert "begins by saying an AI is calling on the\n  client's behalf" in todo
     assert "offer a human callback or a text instead" in todo
+    assert "a draft greeting doesn't count" in todo
+    assert "never publish without the\n  person's yes" in todo
     triage = (ROOT / "skills/message-triage/SKILL.md").read_text(encoding="utf-8")
     assert "An AI call is one call to one number" in triage
     manifest = read_json(".claude-plugin/plugin.json")
