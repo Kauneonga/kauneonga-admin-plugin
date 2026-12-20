@@ -1,8 +1,8 @@
 {
   "name": "kauneonga-admin",
   "displayName": "Kauneonga Admin",
-  "version": "1.2.5",
-  "description": "Run your answering service from Claude with your own Admin Portal login: set up clients, phone lines and numbers, port numbers in, build call scripts, on-call calendars and AI receptionists, and review messages and reports.",
+  "version": "1.5.0",
+  "description": "Run your answering service from Claude with your own Admin Portal login: set up clients, phone lines and numbers, port numbers in, build call scripts, on-call calendars and AI receptionists, and review messages and reports. Through this plugin, AI calls are placed one at a time with approval for each, and every AI call begins by saying an AI is calling on the client's behalf.",
   "icon": "./assets/logo.png",
   "author": {
     "name": "Kauneonga LLC",

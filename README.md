@@ -185,7 +185,7 @@ These skills are packaged with the repository; their availability in your AI ass
 | `message-delivery` | Traces a message that didn't reach the right person |
 | `texting-troubleshoot` | Traces texts that aren't arriving or are going to the wrong place |
 | `agents-and-queues` | Looks into long waits, abandoned calls and agents not taking calls |
-| `callbacks-and-to-dos` | Traces a callback or follow-up that didn't happen |
+| `callbacks-and-to-dos` | Traces a callback or follow-up that didn't happen, and sets up To Dos. Places single AI calls, one at a time, each approved by itself. Every AI call begins by saying an AI is calling on the client's behalf |
 | `portal-access` | Works out why a client login can't see an account, line or messages |
 
 ## Privacy
